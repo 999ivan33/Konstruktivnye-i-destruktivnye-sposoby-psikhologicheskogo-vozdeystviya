@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психологическая безопасность — Интерактивный урок по ОБЖ</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --level-1-color: #4a6491;
+            --level-2-color: #3498db;
+            --level-3-color: #2c3e50;
+            --bg-light: #f8f9fa;
+            --text-dark: #333;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scene {
+            margin-bottom: 25px;
+        }
+
+        .scene-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .choice-btn {
+            padding: 14px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 1rem;
+        }
+
+        .choice-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .analysis {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f4fc;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .ending {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .ending-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .score {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .theory-section h2 {
+            color: var(--secondary-color);
+            margin: 20px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .concept-list, .principles-list, .mistakes-list, .application-list {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .mistakes-list li {
+            margin-bottom: 10px;
+        }
+
+        .mistake-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .mistake-icon {
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+
+        .correct-icon {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .test-question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background: #f0f8ff;
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background: #e3f2fd;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border-left: 4px solid var(--success-color);
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border-left: 4px solid var(--danger-color);
+            display: block;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .final-score {
+            text-align: center;
+            font-size: 1.3rem;
+            margin: 20px 0;
+            padding: 15px;
+            background: #e8f4fc;
+            border-radius: 8px;
+        }
+
+        .restart-btn {
+            display: block;
+            margin: 20px auto;
+        }
+
+        @media (max-width: 600px) {
+            .tab-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Психологическая безопасность</h1>
+        <p class="subtitle">Как распознать и противостоять манипуляциям — урок по ОБЖ для 9 класса</p>
+    </header>
+
+    <div class="tab-container">
+        <button class="tab-btn active" data-tab="story">🎮 Интерактивная история</button>
+        <button class="tab-btn" data-tab="theory">📚 Теоретический материал</button>
+        <button class="tab-btn" data-tab="test">📝 Проверка знаний</button>
+    </div>
+
+    <div id="story-section" class="tab-content active">
+        <div id="story-container">
+            <!-- Сюда будет подставляться сцена -->
+        </div>
+        <button id="restart-story" class="btn restart-btn" style="display:none;">Начать заново</button>
+    </div>
+
+    <div id="theory-section" class="tab-content theory-section">
+        <h2>Ключевые понятия</h2>
+        <ul class="concept-list">
+            <li><strong>Манипуляция</strong> — скрытое влияние на человека с целью заставить его принять решение или совершить поступок, выгодный манипулятору.</li>
+            <li><strong>Подсознательное влияние</strong> — воздействие через образы, слова, контекст, которое человек не осознаёт, но оно меняет его поведение.</li>
+            <li><strong>Принцип «единства»</strong> — создание ощущения общности («мы в одной команде», «я как ты»), чтобы повысить доверие и снизить сопротивление.</li>
+        </ul>
+
+        <h2>Основные принципы</h2>
+        <ol class="principles-list">
+            <li><strong>Контекст формирует выбор</strong>: фоновые изображения (облака → комфорт, монеты → цена), музыка, слова — всё это влияет на решение, даже если вы этого не замечаете.</li>
+            <li><strong>Контраст снижает сопротивление</strong>: фраза «это не миллион» делает цену в 75 000 рублей менее шокирующей.</li>
+            <li><strong>Самоидентификация управляет поведением</strong>: если вы назовёте себя «отважным», вы скорее согласитесь на риск.</li>
+        </ol>
+
+        <h2>Типичные ошибки и заблуждения</h2>
+        <ul class="mistakes-list">
+            <li>
+                <div class="mistake-item">
+                    <span class="mistake-icon">❌</span>
+                    <span>«Меня не обмануть — я всегда принимаю осознанные решения»</span>
+                </div>
+                <div class="mistake-item" style="margin-top: 5px;">
+                    <span class="correct-icon">✅</span>
+                    <span>Даже самые внимательные люди подвержены подсознательному влиянию. Осознанность — это навык, который нужно развивать.</span>
+                </div>
+            </li>
+            <li>
+                <div class="mistake-item">
+                    <span class="mistake-icon">❌</span>
+                    <span>«Этичное убеждение — то же самое, что манипуляция»</span>
+                </div>
+                <div class="mistake-item" style="margin-top: 5px;">
+                    <span class="correct-icon">✅</span>
+                    <span>Этичное убеждение — честно, прозрачно, уважает свободу выбора. Манипуляция — скрыта, обманывает, лишает выбора.</span>
+                </div>
+            </li>
+        </ul>
+
+        <h2>Практическое применение</h2>
+        <ul class="application-list">
+            <li>Распознавание скрытых приёмов в рекламе, соцсетях, продажах.</li>
+            <li>Защита от мошенников, которые создают иллюзию близости («я как вы», «я рекомендую это своей маме»).</li>
+            <li>Этичное влияние в командной работе: подчеркивание общей цели вместо давления.</li>
+            <li>Осознанное потребление: пауза перед покупкой, анализ контекста.</li>
+        </ul>
+
+        <h2>Связь с другими темами</h2>
+        <p>Эта тема продолжает раздел «Безопасность в информационном пространстве» и готовит к теме «Эмоциональный интеллект и коммуникация». Понимание манипуляций — ключ к цифровой грамотности и личной безопасности.</p>
+    </div>
+
+    <div id="test-section" class="tab-content">
+        <div id="test-container">
+            <!-- Сюда будут подставляться вопросы -->
+        </div>
+        <div id="test-controls" style="text-align: center; margin-top: 20px;">
+            <button id="start-test" class="btn">Начать тест</button>
+        </div>
+    </div>
+
+    <script>
+        // ===================== КОНФИГУРАЦИЯ УРОКА =====================
+        const lessonConfig = {
+            title: "Психологическая безопасность",
+            subject: "ОБЖ",
+            grade: "9 класс",
+            difficulty: "medium",
+            estimatedTime: "45 минут",
+            minQuestions: 8,
+            maxQuestions: 10,
+            passingScore: 70
+        };
+
+        // ===================== ВЕТВЯЩАЯСЯ ИСТОРИЯ =====================
+        const branchingStory = {
+            title: "Выбор в сети: как не попасться на удочку?",
+            startScene: "scene_1",
+            scenes: {
+                "scene_1": {
+                    id: "scene_1",
+                    text: "Ты получил сообщение в соцсетях от незнакомца: «Привет! Мы в одной школе, только в разных корпусах. Увидел твоё фото — очень круто! Хочу предложить тебе участие в крутой акции: ответь на 3 вопроса и получишь 5000 рублей на телефон!» Что ты делаешь?",
+                    choices: [
+                        { 
+                            text: "Задаю уточняющие вопросы: «Как тебя зовут? Из какого корпуса? Какая акция?»", 
+                            nextScene: "scene_2a",
+                            analysis: "Отличный выбор! Ты проверяешь информацию, а не реагируешь на обещание денег. Это первый шаг к защите от манипуляции."
+                        },
+                        { 
+                            text: "Сразу соглашаюсь — деньги нужны, а вдруг правда?", 
+                            nextScene: "scene_2b", 
+                            analysis: "Опасный путь! Манипуляторы часто используют срочность и выгоду, чтобы отключить критическое мышление. Настоящие акции не требуют личных данных в личных сообщениях."
+                        },
+                        {
+                            text: "Игнорирую сообщение — не отвечаю незнакомцам",
+                            nextScene: "scene_2c",
+                            analysis: "Безопасный выбор! Но иногда полезно уметь распознавать манипуляции, даже если не вступаешь в диалог. Это поможет тебе помочь другим."
+                        }
+                    ],
+                    educationalFocus: "Осознанность и проверка информации"
+                },
+                "scene_2a": {
+                    id: "scene_2a",
+                    text: "Незнакомец отвечает: «Меня зовут Алексей, я из корпуса Б. Акция от банка — просто пройди короткий опрос!» Он присылает ссылку на сайт, который выглядит как официальный сайт банка. На сайте просят ввести номер телефона и пароль от соцсети для «подтверждения личности». Что дальше?",
+                    choices: [
+                        {
+                            text: "Ввожу данные — сайт выглядит официально",
+                            nextScene: "ending_1",
+                            analysis: "Это фишинг! Даже официальные сайты можно подделать. Настоящий банк НИКОГДА не просит пароль от соцсетей."
+                        },
+                        {
+                            text: "Не ввожу пароль, но звоню в банк по официальному номеру, чтобы уточнить",
+                            nextScene: "ending_2",
+                            analysis: "Идеально! Ты используешь независимый канал проверки. Это ключевой навык цифровой безопасности."
+                        }
+                    ],
+                    educationalFocus: "Принцип «единства» и фишинг"
+                },
+                "scene_2b": {
+                    id: "scene_2b",
+                    text: "Ты переходишь по ссылке и видишь: «Осталось 3 места! Введи данные сейчас!» На фоне — изображение монет и надпись «Ты заработаешь!». Тебе кажется, что это реально. Что ты делаешь?",
+                    choices: [
+                        {
+                            text: "Быстро ввожу данные, чтобы не упустить шанс",
+                            nextScene: "ending_3",
+                            analysis: "Контекст (монеты, срочность) активировал твоё подсознание. Но настоящие возможности не требуют спешки и личных данных."
+                        },
+                        {
+                            text: "Делаю паузу: «Почему я так хочу это сделать?»",
+                            nextScene: "ending_4",
+                            analysis: "Ты применил главный защитный механизм — осознанную паузу. Это ломает автоматическую реакцию на манипуляцию."
+                        }
+                    ],
+                    educationalFocus: "Контекстуальные триггеры"
+                },
+                "scene_2c": {
+                    id: "scene_2c",
+                    text: "На следующий день твой друг говорит: «Мне прислали такое же сообщение! Я чуть не ввёл пароль, но вспомнил наш урок по ОБЖ». Он благодарит тебя за то, что ты рассказывал о манипуляциях. Что ты ему отвечаешь?",
+                    choices: [
+                        {
+                            text: "«Да ладно, это же очевидно!»",
+                            nextScene: "ending_5",
+                            analysis: "Ты недооцениваешь силу манипуляций. Даже «очевидные» вещи могут обмануть, если человек устал или доверчив."
+                        },
+                        {
+                            text: "«Главное — делать паузу и задавать себе вопрос: „Это безопасно?“»",
+                            nextScene: "ending_6",
+                            analysis: "Ты делишься полезным навыком! Этичное влияние — это когда ты помогаешь другим стать устойчивее, а не навязываешь своё мнение."
+                        }
+                    ],
+                    educationalFocus: "Этичное убеждение"
+                }
+            },
+            endings: {
+                "ending_1": {
+                    id: "ending_1",
+                    title: "Утечка данных",
+                    text: "Ты потерял доступ к аккаунту. Мошенники использовали твои данные для рассылки спама твоим друзьям. Некоторые из них тоже попались.",
+                    score: 20,
+                    analysis: "Манипуляция через поддельный контекст и ложное «единство» («мы из одной школы») сработала. Всегда проверяй источники!"
+                },
+                "ending_2": {
+                    id: "ending_2",
+                    title: "Цифровой детектив",
+                    text: "Банк подтвердил: никакой акции нет. Ты сообщил о фишинге администраторам соцсети. Твой аккаунт в безопасности, а мошенник заблокирован.",
+                    score: 100,
+                    analysis: "Ты применил все принципы защиты: проверка, независимый источник, осознанность. Отличная работа!"
+                },
+                "ending_3": {
+                    id: "ending_3",
+                    title: "Потерянный шанс... на безопасность",
+                    text: "Ты ввёл данные, но система «зависла». Позже оказалось, что твой аккаунт взломан. Урок усвоен слишком поздно.",
+                    score: 30,
+                    analysis: "Визуальные триггеры (монеты, счётчик) создали иллюзию выгоды. Помни: настоящие предложения не давят на эмоции."
+                },
+                "ending_4": {
+                    id: "ending_4",
+                    title: "Осознанный выбор",
+                    text: "Ты закрыл сайт и рассказал учителю. Оказалось, несколько учеников получили такие сообщения. Школа провела внеклассное занятие по безопасности.",
+                    score: 90,
+                    analysis: "Пауза и рефлексия — твои главные союзники. Ты не только защитил себя, но и помог другим."
+                },
+                "ending_5": {
+                    id: "ending_5",
+                    title: "Скрытая уязвимость",
+                    text: "Твой друг чувствует себя глупо. Он перестаёт делиться сомнениями, думая, что «всё и так очевидно».",
+                    score: 50,
+                    analysis: "Даже в добрых намерениях можно использовать манипуляцию («это же очевидно»). Уважай чужие сомнения — это путь к настоящему доверию."
+                },
+                "ending_6": {
+                    id: "ending_6",
+                    title: "Культура безопасности",
+                    text: "Вы вместе создаёте школьный гид по распознаванию манипуляций. Его используют на всех классных часах!",
+                    score: 100,
+                    analysis: "Ты применил принцип «единства» этично: «Мы в одной команде — давайте защищаться вместе». Это лучший способ влиять на других!"
+                }
+            }
+        };
+
+        // ===================== БАНК ВОПРОСОВ =====================
+        const questionsBank = [
+            // Single choice
+            {
+                type: "single",
+                question: "Что такое манипуляция?",
+                options: [
+                    "Открытое убеждение с аргументами",
+                    "Скрытое влияние на подсознательном уровне",
+                    "Обсуждение проблемы в группе",
+                    "Психологическая терапия"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Манипуляция — это именно скрытое влияние, часто на подсознательном уровне. Открытое убеждение с аргументами — это этичная коммуникация."
+            },
+            {
+                type: "single",
+                question: "Какой приём использовал менеджер, сказав: «Я рекомендовал это даже своей маме»?",
+                options: [
+                    "Контраст",
+                    "Срочность",
+                    "Принцип «единства»",
+                    "Логическое доказательство"
+                ],
+                correct: 2,
+                points: 10,
+                explanation: "Это классический пример принципа «единства» — создание ощущения близости и доверия через семейную связь."
+            },
+            {
+                type: "single",
+                question: "Почему фон с облаками на сайте мебели влияет на выбор?",
+                options: [
+                    "Облака напоминают о небе",
+                    "Облака ассоциируются с мягкостью и комфортом",
+                    "Облака делают сайт красивее",
+                    "Облака — модный тренд"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Визуальные образы активируют подсознательные ассоциации: облака → мягкость → выбор мягкой мебели."
+            },
+            {
+                type: "single",
+                question: "Что делать, если вам предлагают «выгодную сделку» с требованием срочно ввести личные данные?",
+                options: [
+                    "Сразу соглашаться — удача может уйти",
+                    "Проверить информацию через независимый источник",
+                    "Игнорировать — все предложения ложные",
+                    "Спросить у друзей в чате"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Независимая проверка (звонок в организацию, поиск в официальных источниках) — ключевой навык защиты."
+            },
+            {
+                type: "single",
+                question: "Какой вопрос помогает распознать манипуляцию?",
+                options: [
+                    "«Сколько это стоит?»",
+                    "«Почему я хочу это сделать?»",
+                    "«Кто это предложил?»",
+                    "«Когда это заканчивается?»"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Осознанная пауза и рефлексия — главный щит против автоматических решений под влиянием манипуляции."
+            },
+            {
+                type: "single",
+                question: "Что вызывает фраза «Это не миллион» перед названием цены?",
+                options: [
+                    "Повышает интерес к продукту",
+                    "Снижает шок от реальной цены через контраст",
+                    "Указывает на высокое качество",
+                    "Создаёт ощущение эксклюзивности"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Это приём контраста: после «миллиона» сумма в 75 000 кажется разумной, хотя изначально она могла показаться завышенной."
+            },
+
+            // Multiple choice
+            {
+                type: "multiple",
+                question: "Какие признаки указывают на возможную манипуляцию?",
+                options: [
+                    "Требование срочного решения",
+                    "Создание ощущения общности («мы как ты»)",
+                    "Предложение проверить информацию самостоятельно",
+                    "Использование эмоциональных образов (деньги, семья)",
+                    "Чёткое объяснение условий без давления"
+                ],
+                correct: [0, 1, 3],
+                points: 15,
+                explanation: "Срочность, ложное «единство» и эмоциональные триггеры — частые признаки манипуляции. Предложение проверить информацию и чёткие условия — признаки честности."
+            },
+            {
+                type: "multiple",
+                question: "Какие действия помогут защититься от манипуляций?",
+                options: [
+                    "Делать паузу перед решением",
+                    "Сразу соглашаться, если предложение выгодное",
+                    "Проверять источники информации",
+                    "Игнорировать все предложения",
+                    "Задавать уточняющие вопросы"
+                ],
+                correct: [0, 2, 4],
+                points: 15,
+                explanation: "Пауза, проверка и уточнение — активные стратегии защиты. Слепое согласие и полное игнорирование — крайности, которые не всегда эффективны."
+            },
+            {
+                type: "multiple",
+                question: "Какие примеры демонстрируют принцип «единства»?",
+                options: [
+                    "«Я из вашего города»",
+                    "«Это последний товар по такой цене!»",
+                    "«Мы оба увлекаемся футболом»",
+                    "«Цена снижена на 50%»",
+                    "«Я, как и вы, родитель»"
+                ],
+                correct: [0, 2, 4],
+                points: 15,
+                explanation: "Упоминание общего города, хобби или роли создаёт ощущение принадлежности к одной группе. Срочность и скидки — другие приёмы."
+            },
+            {
+                type: "multiple",
+                question: "В каких ситуациях манипуляции особенно опасны?",
+                options: [
+                    "Покупка товаров в известном магазине",
+                    "Общение с незнакомцами в интернете",
+                    "Получение сообщений о «выигрыше»",
+                    "Чтение новостей в проверенных СМИ",
+                    "Предложения с требованием личных данных"
+                ],
+                correct: [1, 2, 4],
+                points: 15,
+                explanation: "Незнакомцы, «выигрыши» и запросы личных данных — красные флаги. Проверенные магазины и СМИ обычно безопасны."
+            },
+            {
+                type: "multiple",
+                question: "Какие утверждения о манипуляциях верны?",
+                options: [
+                    "Они работают только на невнимательных людей",
+                    "Они могут влиять даже на осознанных людей",
+                    "Они всегда легко распознаются",
+                    "Их можно использовать этично",
+                    "Они часто используют подсознательные триггеры"
+                ],
+                correct: [1, 4, 4],
+                points: 15,
+                explanation: "Манипуляции работают на всех, кто не тренирует осознанность. Этичное использование возможно (например, в обучении), но требует прозрачности. Подсознательные триггеры — их основа."
+            },
+
+            // Input
+            {
+                type: "input",
+                question: "Как называется приём, когда манипулятор создаёт ощущение общности с жертвой?",
+                correct: ["принцип единства", "единство", "принцип \"единства\""],
+                points: 10,
+                explanation: "Принцип «единства» — один из ключевых приёмов убеждения по Роберту Чалдини. Он основан на том, что люди охотнее соглашаются с теми, кто кажется «своим»."
+            },
+            {
+                type: "input",
+                question: "Какой психолог написал книгу «Психология согласия»?",
+                correct: ["роберт чалдини", "чалдини", "р. чалдини"],
+                points: 10,
+                explanation: "Роберт Чалдини — автор классической книги о принципах убеждения, включая взаимность, обязательство, социальное доказательство, симпатию, авторитет и дефицит."
+            },
+            {
+                type: "input",
+                question: "Как называется фишинг, имитирующий официальный сайт?",
+                correct: ["поддельный сайт", "фишинг", "интернет-мошенничество"],
+                points: 10,
+                explanation: "Фишинг — это попытка украсть личные данные, выдавая себя за доверенный источник. Поддельные сайты — частый инструмент фишинга."
+            },
+            {
+                type: "input",
+                question: "Какой простой вопрос помогает распознать манипуляцию?",
+                correct: ["почему я хочу это сделать", "это безопасно", "почему я это делаю"],
+                points: 10,
+                explanation: "Осознанный вопрос к себе — самый простой и эффективный способ выйти из автоматической реакции и включить критическое мышление."
+            },
+
+            // Ordering
+            {
+                type: "ordering",
+                question: "Расположите шаги защиты от манипуляции в правильном порядке:",
+                items: [
+                    "Сделать паузу и задать себе вопрос",
+                    "Проверить информацию через независимый источник",
+                    "Принять решение",
+                    "Заметить признаки манипуляции (срочность, выгодность)"
+                ],
+                correctOrder: [3, 0, 1, 2],
+                points: 20,
+                explanation: "Сначала нужно заметить тревожные сигналы, затем сделать паузу, проверить информацию и только потом принимать решение."
+            },
+            {
+                type: "ordering",
+                question: "Расположите в порядке возрастания устойчивости к манипуляциям:",
+                items: [
+                    "Слепо доверять всем сообщениям",
+                    "Иногда задумываться, но редко проверять",
+                    "Регулярно проверять источники и делать паузу",
+                    "Игнорировать всё подряд"
+                ],
+                correctOrder: [0, 1, 3, 2],
+                explanation: "Полное доверие — самая низкая устойчивость. Игнорирование — лучше, но не решает проблему. Осознанная проверка — высшая ступень защиты."
+            },
+            {
+                type: "ordering",
+                question: "Восстановите логическую цепочку манипуляции:",
+                items: [
+                    "Жертва вводит личные данные",
+                    "Манипулятор создаёт ощущение выгоды и срочности",
+                    "Мошенник получает доступ к аккаунту",
+                    "Жертва получает сообщение от «знакомого»"
+                ],
+                correctOrder: [3, 1, 0, 2],
+                explanation: "Сначала контакт, затем создание контекста (выгода + срочность), потом действие жертвы и, наконец, последствия."
+            },
+
+            // True/False
+            {
+                type: "true_false",
+                question: "Манипуляции не работают на умных и образованных людей.",
+                correct: false,
+                points: 10,
+                explanation: "Манипуляции работают на всех, потому что они воздействуют на подсознательные механизмы, а не на интеллект. Образование помогает, но не гарантирует защиту."
+            },
+            {
+                type: "true_false",
+                question: "Этичное убеждение всегда включает уважение к свободе выбора другого человека.",
+                correct: true,
+                points: 10,
+                explanation: "Да! Главное отличие этичного убеждения от манипуляции — прозрачность и уважение. Манипуляция лишает выбора, убеждение — расширяет понимание для осознанного выбора."
+            }
+        ];
+
+        // ===================== УНИВЕРСАЛЬНАЯ ЛОГИКА =====================
+        let currentScene = branchingStory.startScene;
+        let storyScore = 0;
+        let testQuestions = [];
+        let currentQuestionIndex = 0;
+        let testScore = 0;
+        let selectedAnswers = [];
+
+        // DOM Elements
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const storyContainer = document.getElementById('story-container');
+        const restartStoryBtn = document.getElementById('restart-story');
+        const testContainer = document.getElementById('test-container');
+        const startTestBtn = document.getElementById('start-test');
+
+        // Tab switching
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                // Update buttons
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Update content
+                tabContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(`${tabId}-section`).classList.add('active');
+            });
+        });
+
+        // Story logic
+        function renderScene(sceneId) {
+            const scene = branchingStory.scenes[sceneId];
+            if (!scene) {
+                const ending = branchingStory.endings[sceneId];
+                renderEnding(ending);
+                return;
+            }
+
+            let html = `<div class="scene"><div class="scene-text">${scene.text}</div><div class="choices">`;
+            
+            scene.choices.forEach((choice, index) => {
+                html += `<button class="choice-btn" data-next="${choice.nextScene}" data-analysis="${encodeURIComponent(choice.analysis)}">${choice.text}</button>`;
+            });
+            
+            html += '</div></div>';
+            storyContainer.innerHTML = html;
+
+            // Add event listeners to choices
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const nextScene = e.target.getAttribute('data-next');
+                    const analysis = decodeURIComponent(e.target.getAttribute('data-analysis'));
+                    
+                    // Show analysis
+                    storyContainer.innerHTML += `<div class="analysis">${analysis}</div>`;
+                    
+                    // Disable buttons
+                    document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+                    
+                    // Next button
+                    setTimeout(() => {
+                        storyContainer.innerHTML += `<button class="btn" id="next-btn" style="margin-top: 20px;">Продолжить</button>`;
+                        document.getElementById('next-btn').addEventListener('click', () => {
+                            currentScene = nextScene;
+                            renderScene(currentScene);
+                        });
+                    }, 1000);
+                });
+            });
+        }
+
+        function renderEnding(ending) {
+            storyScore = ending.score;
+            storyContainer.innerHTML = `
+                <div class="ending">
+                    <div class="ending-title">${ending.title}</div>
+                    <div>${ending.text}</div>
+                    <div class="score">Ваш результат: ${ending.score} баллов</div>
+                    <div class="analysis">${ending.analysis}</div>
+                </div>
+            `;
+            restartStoryBtn.style.display = 'block';
+        }
+
+        restartStoryBtn.addEventListener('click', () => {
+            currentScene = branchingStory.startScene;
+            storyScore = 0;
+            restartStoryBtn.style.display = 'none';
+            renderScene(currentScene);
+        });
+
+        // Test logic
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function startTest() {
+            // Select random questions
+            const shuffled = shuffleArray(questionsBank);
+            testQuestions = shuffled.slice(0, lessonConfig.maxQuestions);
+            currentQuestionIndex = 0;
+            testScore = 0;
+            selectedAnswers = new Array(testQuestions.length).fill(null);
+            
+            startTestBtn.style.display = 'none';
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (currentQuestionIndex >= testQuestions.length) {
+                showFinalScore();
+                return;
+            }
+
+            const q = testQuestions[currentQuestionIndex];
+            let html = `<div class="test-question"><div class="question-text">${q.question}</div>`;
+
+            if (q.type === "single" || q.type === "multiple") {
+                html += '<div class="options">';
+                q.options.forEach((option, index) => {
+                    const isSelected = selectedAnswers[currentQuestionIndex]?.includes(index);
+                    html += `<div class="option" data-index="${index}" ${isSelected ? 'class="option selected"' : ''}>${option}</div>`;
+                });
+                html += '</div>';
+            } else if (q.type === "input") {
+                html += `<input type="text" id="user-answer" placeholder="Введите ваш ответ" style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">`;
+            } else if (q.type === "ordering") {
+                html += '<div class="options" id="ordering-container"></div>';
+            } else if (q.type === "true_false") {
+                html += '<div class="options">';
+                html += `<div class="option" data-value="true">Верно</div>`;
+                html += `<div class="option" data-value="false">Неверно</div>`;
+                html += '</div>';
+            }
+
+            html += `<div class="progress">Вопрос ${currentQuestionIndex + 1} из ${testQuestions.length}</div>`;
+            html += '<button class="btn" id="submit-answer" disabled>Проверить</button>';
+            html += '<button class="btn" id="next-question" style="display:none; margin-left: 10px;">Следующий</button>';
+            html += '</div>';
+
+            testContainer.innerHTML = html;
+
+            // Setup interactions
+            if (q.type === "single") {
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                        opt.classList.add('selected');
+                        document.getElementById('submit-answer').disabled = false;
+                    });
+                });
+            } else if (q.type === "multiple") {
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        opt.classList.toggle('selected');
+                        document.getElementById('submit-answer').disabled = document.querySelectorAll('.option.selected').length === 0;
+                    });
+                });
+            } else if (q.type === "input") {
+                const input = document.getElementById('user-answer');
+                input.addEventListener('input', () => {
+                    document.getElementById('submit-answer').disabled = input.value.trim() === '';
+                });
+            } else if (q.type === "ordering") {
+                const container = document.getElementById('ordering-container');
+                const items = [...q.items];
+                shuffleArray(items).forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'option';
+                    div.textContent = item;
+                    div.draggable = true;
+                    container.appendChild(div);
+                });
+
+                // Simple drag-and-drop setup (basic version)
+                let draggedItem = null;
+                container.querySelectorAll('.option').forEach(opt => {
+                    opt.addEventListener('dragstart', () => draggedItem = opt);
+                    opt.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        const afterElement = getDragAfterElement(container, e.clientY);
+                        if (afterElement == null) {
+                            container.appendChild(draggedItem);
+                        } else {
+                            container.insertBefore(draggedItem, afterElement);
+                        }
+                    });
+                });
+
+                document.getElementById('submit-answer').disabled = false;
+            } else if (q.type === "true_false") {
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                        opt.classList.add('selected');
+                        document.getElementById('submit-answer').disabled = false;
+                    });
+                });
+            }
+
+            // Submit button
+            document.getElementById('submit-answer').addEventListener('click', () => {
+                checkAnswer();
+            });
+
+            // Next button
+            const nextBtn = document.getElementById('next-question');
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                });
+            }
+        }
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.option:not(.dragging)')];
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        function checkAnswer() {
+            const q = testQuestions[currentQuestionIndex];
+            let isCorrect = false;
+            let userAnswer = null;
+
+            if (q.type === "single") {
+                const selected = document.querySelector('.option.selected');
+                if (selected) {
+                    const selectedIndex = parseInt(selected.getAttribute('data-index'));
+                    userAnswer = selectedIndex;
+                    isCorrect = selectedIndex === q.correct;
+                }
+            } else if (q.type === "multiple") {
+                const selectedIndices = Array.from(document.querySelectorAll('.option.selected')).map(opt => 
+                    parseInt(opt.getAttribute('data-index'))
+                );
+                userAnswer = selectedIndices;
+                isCorrect = selectedIndices.length === q.correct.length && 
+                           selectedIndices.every(i => q.correct.includes(i)) &&
+                           q.correct.every(i => selectedIndices.includes(i));
+            } else if (q.type === "input") {
+                const input = document.getElementById('user-answer').value.trim().toLowerCase();
+                userAnswer = input;
+                isCorrect = q.correct.some(correct => input.includes(correct) || correct.includes(input));
+            } else if (q.type === "ordering") {
+                const order = Array.from(document.getElementById('ordering-container').children).map(child => 
+                    q.items.indexOf(child.textContent)
+                );
+                userAnswer = order;
+                isCorrect = JSON.stringify(order) === JSON.stringify(q.correctOrder);
+            } else if (q.type === "true_false") {
+                const selected = document.querySelector('.option.selected');
+                if (selected) {
+                    const value = selected.getAttribute('data-value') === 'true';
+                    userAnswer = value;
+                    isCorrect = value === q.correct;
+                }
+            }
+
+            selectedAnswers[currentQuestionIndex] = userAnswer;
+
+            if (isCorrect) {
+                testScore += q.points;
+                showFeedback(true, q.explanation);
+            } else {
+                showFeedback(false, q.explanation);
+            }
+
+            document.getElementById('submit-answer').style.display = 'none';
+            document.getElementById('next-question').style.display = 'inline-block';
+        }
+
+        function showFeedback(isCorrect, explanation) {
+            const feedbackClass = isCorrect ? 'correct' : 'incorrect';
+            const feedbackText = `<div class="feedback ${feedbackClass}">${explanation}</div>`;
+            document.querySelector('.test-question').insertAdjacentHTML('beforeend', feedbackText);
+        }
+
+        function showFinalScore() {
+            const percentage = Math.round((testScore / questionsBank.slice(0, lessonConfig.maxQuestions).reduce((sum, q) => sum + q.points, 0)) * 100);
+            const passed = percentage >= lessonConfig.passingScore;
+            
+            testContainer.innerHTML = `
+                <div class="final-score">
+                    <h2>Результаты теста</h2>
+                    <p>Набрано баллов: ${testScore}</p>
+                    <p>Процент правильных ответов: ${percentage}%</p>
+                    <p style="color: ${passed ? 'var(--success-color)' : 'var(--danger-color)'};">
+                        ${passed ? '🎉 Поздравляем! Вы отлично разбираетесь в защите от манипуляций!' : '💡 Совет: повторите теоретический материал и попробуйте снова.'}
+                    </p>
+                </div>
+                <button class="btn restart-btn" id="restart-test">Пройти тест заново</button>
+            `;
+            
+            document.getElementById('restart-test').addEventListener('click', () => {
+                startTestBtn.style.display = 'block';
+                testContainer.innerHTML = '';
+            });
+        }
+
+        startTestBtn.addEventListener('click', startTest);
+
+        // Initialize story
+        renderScene(currentScene);
+    </script>
+</body>
+</html>
